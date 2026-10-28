@@ -7,7 +7,9 @@ authors = [
     { name = "GamerNoTitle", email = "GamerNoTitle@outlook.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "scapy>=2.8.0",
+]
 
 [project.scripts]
 dns-master-builder = "dns_master_builder:main"
