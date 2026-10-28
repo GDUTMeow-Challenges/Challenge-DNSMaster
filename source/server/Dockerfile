@@ -11,5 +11,5 @@ WORKDIR /app
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir .
 
-EXPOSE 1337
-CMD ["socat", "TCP-LISTEN:1337,reuseaddr,fork", "EXEC:python3 src/dns_master_server"]
+EXPOSE 13378
+CMD ["socat", "TCP-LISTEN:13378,reuseaddr,fork", "EXEC:python3 src/dns_master_server"]
