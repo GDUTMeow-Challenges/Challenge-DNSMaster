@@ -56,7 +56,7 @@ if __name__ == "__main__":
         except httpx.HTTPStatusError:
             log("Failed to verify their identity. Closing connection.")
             print("[!] Invalid code. Please check your code and try again.")
-            os._exit(1)
+            raise SystemExit(1)
         data = resp.json()
         nickname = data.get("nickname", "User")
         email = data.get("email", "UNKNOWN_EMAIL")
