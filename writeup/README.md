@@ -212,8 +212,12 @@ int main()
 $ nc 120.25.223.100 13378
 ```
 
-发现连上了，要我们认证身份，直接去平台拿一个身份识别码即可，然后把我们上面提到的那串字符串输进去，得到第二部分 flag 为 `C4n-1d3n7If9-Th3m-tHR0u9h-tr@ff1c}`
+发现连上了，要我们认证身份，直接去平台拿一个身份识别码即可，然后把我们上面提到的那串字符串输进去，得到第二部分 flag 为 `Can_iDENtiFy-Th3m-Throught-Tr@fFIc_anD_5teg4NoGR@PHy-is-interesting-huh0}`
 
-![](./images/CleanShot_2026-10-29_01.22.17@2x.png)
+> [!warning]
+>
+> 这里会根据用户输入的身份识别码去进行 Leet，具体的 flag 会因人而异
 
-所以最终的 flag 为 `flag{dN5-m@st3r-Kn0wS-DnS5ec-C4n-1d3n7If9-Th3m-tHR0u9h-tr@ff1c}`
+![](./images/CleanShot_2026-11-02_01.46.58@2x.png)
+
+所以最终的 flag 为 `flag{dN5-m@st3r-Kn0wS-DnS5ec-Can_iDENtiFy-Th3m-Throught-Tr@fFIc_anD_5teg4NoGR@PHy-is-interesting-huh0}`
