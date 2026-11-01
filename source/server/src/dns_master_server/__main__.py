@@ -78,5 +78,6 @@ if __name__ == "__main__":
         if SERVER:
             userflag = leet_encode(LEET_KEY, "can-identify-them-throught-traffic-and-steganography-is-interesting-huh", userid)
             print(f"[✓] Congratulations! Here is your flag: {userflag}" + "}")
+            log(f"User {nickname}(email: {email}, id: {userid}) received the flag. The content is {userflag}" + "}.")
         else:
             print(f"[✓] Congratulations! Here is your flag: {NO_SERVER_FLAG}")
