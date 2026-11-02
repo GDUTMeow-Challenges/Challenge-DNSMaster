@@ -10,7 +10,7 @@
 
 题目给了一个 pcap 的流量包，我们首先用 Wireshark 打开，然后先快速看一下协议分布
 
-![](./images/CleanShot_2026-10-29_00.02.59@2x.png)
+![](./images/CleanShot_2026-11-03_01.14.54@2x.png)
 
 可以看到有 UDP 和 HTTP，其中 HTTP 里面写了一个 `Portable Network Graphics`，其实就是 png 图片，也就是这里的 HTTP 流量里面有一张 png 图
 
@@ -50,7 +50,7 @@ $ zsteg -E b1,rgb,lsb,xy dnsmaster.png > output.zip
 
 在下面能很明显看到查询的域名发生了变化，本来是 `*.challenge.ctf`，突然变成了 `*.dnsmaster.ctf`，并且 `*.dnsmaster.ctf` 域名的查询量比前者要少很多
 
-![](./images/CleanShot_2026-10-29_00.16.05@2x.png)
+![](./images/CleanShot_2026-11-03_01.15.32@2x.png)
 
 所以我们拿这个开刀，先把这些域名提取出来，能够发现他们的共性是以数字作为子域名的前缀部分
 
@@ -108,7 +108,7 @@ $ tshark -Y 'dns && dns.qry.name contains "dnsmaster.ctf" && dns.flags.response 
 
 说明我们看到的一堆 DNS 记录可能需要通过 DNSSEC 来进行区分。当你恶补了一下怎么在 Wireshark 里区分 DNSSEC 后，就知道可以看 dns.flags.authenticated 这个地方，只要是 `1` 就说明有 DNSSEC
 
-![](./images/CleanShot_2026-10-29_00.27.42@2x.png)
+![](./images/CleanShot_2026-11-03_01.16.27@2x.png)
 
 所以这里故技重施，把对应的含 DNSSEC 的域名记录拿出来
 
@@ -118,13 +118,19 @@ $ tshark -Y 'dns && dns.qry.name contains "challenge.ctf" && dns.flags.response 
 
 得到了一堆的域名，通过同样的方式先去掉部分
 
-![](./images/CleanShot_2026-10-29_00.30.39@2x.png)
+![](./images/CleanShot_2026-11-03_01.18.21@2x.png)
 
-这里已经很明显是十六进制了，所以直接 `From Hex` 以下，能够看到熟悉的 `ELF` 头
+比较明显的 base 编码特征了，考虑到 DNS 不区分大小写，可能是 base32，所以试试
 
-![](./images/CleanShot_2026-10-29_00.31.41@2x.png)
+发现可解，然后如果你这里没看出来的话，转为 Hex，发现 0x1F 0x8B，说明经过 gzip 处理
 
-给保存为文件，file 一下，确认为 Linux 的可执行文件
+![](./images/CleanShot_2026-11-03_01.21.34@2x.png)
+
+所以 gunzip 一下，给保存为文件
+
+![](./images/CleanShot_2026-11-03_01.22.45@2x.png)
+
+file 一下，确认为 Linux 的可执行文件
 
 ![](./images/CleanShot_2026-10-29_00.32.34@2x.png)
 
